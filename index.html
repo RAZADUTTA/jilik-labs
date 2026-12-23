@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jilik Labs — Sculptural 2700K Lighting | Handcrafted in Assam</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F3EB',
+            creamDark: '#EFE9DC',
+            sand: '#E4DCCB',
+            charcoal: '#181818',
+            charcoalSoft: '#242424',
+            amberGlow: '#D4882A',
+            amberWarm: '#FFBE6B',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 20px 50px -15px rgba(24, 24, 24, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    body {
+      background-color: #F7F3EB;
+      color: #181818;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Realistic 2700K dotless silicone tube glow */
+    .tube-glow {
+      filter: drop-shadow(0 0 6px rgba(255, 214, 153, 0.95))
+              drop-shadow(0 0 18px rgba(212, 136, 42, 0.75))
+              drop-shadow(0 0 38px rgba(212, 136, 42, 0.45));
+      transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.55s ease;
+    }
+
+    .tube-off {
+      filter: drop-shadow(0 6px 10px rgba(24, 24, 24, 0.09));
+      transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.55s ease;
+    }
+
+    .ambient-radial {
+      background: radial-gradient(circle at 50% 48%, rgba(212, 136, 42, 0.3) 0%, rgba(212, 136, 42, 0.09) 38%, rgba(24, 24, 24, 0) 72%);
+      transition: opacity 0.65s ease;
+    }
+
+    /* Slide-out Drawer Animation */
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Accordion smooth transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Printable GST Invoice Styles */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-invoice, #printable-invoice * { visibility: visible; }
+      #printable-invoice {
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        padding: 24px !important;
+        box-shadow: none !important;
+        border: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal selection:bg-amberGlow/20 selection:text-charcoal min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- PART 1: CUSTOMER STOREFRONT VIEW                                      -->
+  <!-- ===================================================================== -->
+  <div id="storefront-view" class="flex-1 flex flex-col">
+
+    <!-- Live Announcement Bar -->
+    <div id="sf-announcement-bar" class="bg-charcoal text-cream text-center px-4 py-2.5 text-[11px] sm:text-xs font-display tracking-[0.14em] uppercase">
+      Founders' Batch — Handcrafted to Order in Assam | Ships in 3–5 Days
+    </div>
+
+    <!-- Sticky Minimalist Header -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sand">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+        <!-- Inline SVG Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none" aria-label="Jilik Labs Home">
+          <svg class="w-9 h-9 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g transform="rotate(-35 32 32)">
+              <path d="M12 32C12 24.5 18 20 24.5 23.5C28.5 25.6 31.5 29.8 32 32C32.5 34.2 35.5 38.4 39.5 40.5C46 44 52 39.5 52 32C52 24.5 46 20 39.5 23.5C35.5 25.6 32.5 29.8 32 32C31.5 34.2 28.5 38.4 24.5 40.5C18 44 12 39.5 12 32Z"
+                    stroke="#D4882A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-bold text-base sm:text-lg tracking-[0.26em] text-charcoal">JILIK</span>
+            <span class="font-display font-normal text-[9px] tracking-[0.44em] text-charcoal/65 mt-1">LABS</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-9 text-xs font-display font-medium uppercase tracking-[0.18em] text-charcoal/75">
+          <a href="#collection" class="hover:text-amberGlow transition-colors">Collection</a>
+          <a href="#craft" class="hover:text-amberGlow transition-colors">Craft &amp; Specs</a>
+          <a href="#faq" class="hover:text-amberGlow transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Right Controls: Bag + Mobile Menu -->
+        <div class="flex items-center gap-2.5">
+          <button id="open-bag-btn" type="button"
+                  class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-charcoal/15 bg-white/75 hover:bg-charcoal hover:text-cream transition-all duration-300 text-xs font-display font-medium uppercase tracking-[0.15em]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V6a3 3 0 016 0v1" />
+            </svg>
+            <span class="hidden sm:inline">Bag</span>
+            <span id="bag-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amberGlow text-cream text-[10px] font-semibold">0</span>
+          </button>
+
+          <button id="mobile-nav-btn" type="button" class="md:hidden p-2.5 rounded-full border border-charcoal/15 text-charcoal hover:bg-charcoal/5" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-nav-menu" class="hidden md:hidden border-t border-sand bg-cream px-6 py-4 space-y-2.5 text-xs font-display uppercase tracking-[0.18em]">
+        <a href="#collection" class="block py-2 hover:text-amberGlow">Collection</a>
+        <a href="#craft" class="block py-2 hover:text-amberGlow">Craft &amp; Specs</a>
+        <a href="#faq" class="block py-2 hover:text-amberGlow">FAQ</a>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- EDITORIAL HERO SECTION -->
+      <section class="pt-12 pb-20 sm:pt-20 sm:pb-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-charcoal/5 border border-sand text-[11px] font-display uppercase tracking-[0.2em] text-charcoal/80">
+              <span class="w-2 h-2 rounded-full bg-amberGlow animate-pulse"></span>
+              Handcrafted in Assam &bull; 2700K
+            </div>
+
+            <h1 id="sf-hero-headline" class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.3rem] leading-[1.08] tracking-tight text-charcoal">
+              Sculptural Light, Drawn in Warmth.
+            </h1>
+
+            <p id="sf-hero-subtext" class="text-base sm:text-lg text-charcoal/75 leading-relaxed max-w-md font-light">
+              Minimalist 20 mm milky silicone LED fixtures with a dotless 2700K glow. Made to order in our Assam studio.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#collection" class="inline-flex items-center justify-center px-7 py-4 rounded-full bg-charcoal text-cream hover:bg-amberGlow transition-colors duration-300 text-xs font-display font-semibold uppercase tracking-[0.18em]">
+                Explore Founders' Batch
+              </a>
+              <a href="#craft" class="inline-flex items-center justify-center px-7 py-4 rounded-full border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal/5 transition-all text-xs font-display font-medium uppercase tracking-[0.18em]">
+                Our Craft
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sand max-w-md text-xs">
+              <div>
+                <p class="font-display font-bold text-charcoal">2700K</p>
+                <p class="text-charcoal/60 mt-0.5">Dotless COB</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-charcoal">3–5 Days</p>
+                <p class="text-charcoal/60 mt-0.5">Made-to-Order</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-charcoal">Pan-India</p>
+                <p class="text-charcoal/60 mt-0.5">Insured Shipping</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Interactive 2700K Preview -->
+          <div class="lg:col-span-7">
+            <div id="hero-stage" class="relative rounded-3xl overflow-hidden border border-charcoal/10 bg-charcoal text-cream transition-colors duration-700 shadow-soft min-h-[420px] sm:min-h-[500px] flex flex-col justify-between p-6 sm:p-8">
+              <div id="hero-bloom" class="ambient-radial absolute inset-0 pointer-events-none opacity-100"></div>
+
+              <!-- Preview Top Controls -->
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span id="hero-mode-dot" class="w-2.5 h-2.5 rounded-full bg-amberWarm shadow-[0_0_12px_#FFBE6B] transition-all"></span>
+                  <span id="hero-mode-label" class="text-[11px] font-display uppercase tracking-[0.2em] text-cream/80">Evening &bull; 2700K Glow</span>
+                </div>
+
+                <button id="hero-mode-toggle" type="button"
+                        class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-[11px] font-display uppercase tracking-[0.15em] text-cream transition-all"
+                        aria-pressed="true">
+                  <span id="hero-toggle-label">Daylight</span>
+                  <span id="hero-toggle-pill" class="w-9 h-5 rounded-full bg-amberGlow/90 relative flex items-center px-0.5 transition-colors">
+                    <span id="hero-toggle-knob" class="w-4 h-4 rounded-full bg-cream transform translate-x-4 transition-transform"></span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Sculptural Chandelier SVG -->
+              <div class="relative z-10 my-auto py-8 flex items-center justify-center">
+                <svg class="w-full max-w-[540px] h-auto" viewBox="0 0 600 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jilik Loop sculptural 20mm silicone chandelier">
+                  <rect x="240" y="10" width="120" height="10" rx="3" fill="#2A2A2A" />
+                  <line x1="258" y1="20" x2="215" y2="136" stroke="#6E6A63" stroke-width="1.2" />
+                  <line x1="342" y1="20" x2="385" y2="136" stroke="#6E6A63" stroke-width="1.2" />
+                  <rect x="65" y="132" width="470" height="11" rx="5.5" fill="#1F1F1F" stroke="#3A3A3A" stroke-width="1" />
+                  <rect x="52" y="128" width="24" height="19" rx="5" fill="#111111" stroke="#3F3F3F" stroke-width="1" />
+                  <rect x="524" y="128" width="24" height="19" rx="5" fill="#111111" stroke="#3F3F3F" stroke-width="1" />
+                  <path id="hero-tube-main"
+                        d="M74 142 C 125 248, 200 238, 250 138 C 295 48, 345 238, 415 228 C 465 220, 502 178, 526 142"
+                        stroke="#FFF1D6" stroke-width="13" stroke-linecap="round" fill="none" class="tube-glow" />
+                  <path id="hero-tube-core"
+                        d="M74 142 C 125 248, 200 238, 250 138 C 295 48, 345 238, 415 228 C 465 220, 502 178, 526 142"
+                        stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round" fill="none" class="transition-opacity duration-500" />
+                  <rect x="244" y="130" width="12" height="15" rx="3" fill="#141414" />
+                  <rect x="336" y="130" width="12" height="15" rx="3" fill="#141414" />
+                </svg>
+              </div>
+
+              <!-- Preview Footer -->
+              <div id="hero-footer-bar" class="relative z-10 flex items-end justify-between text-xs border-t border-white/10 pt-4">
+                <div>
+                  <p class="font-display font-semibold uppercase tracking-[0.16em]">Jilik Loop &bull; 20 mm Silicone</p>
+                  <p class="opacity-65 mt-0.5">Hollow matte-black metal rod &bull; Dotless 2700K</p>
+                </div>
+                <span class="font-serif italic text-base text-amberGlow">Assam Studio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOUNDERS' BATCH COLLECTION (LIVE FROM SUPABASE) -->
+      <section id="collection" class="py-20 sm:py-24 border-t border-sand">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="text-xs font-display uppercase tracking-[0.24em] text-amberGlow font-semibold">Founders' Batch</p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-charcoal mt-2">The Collection</h2>
+            </div>
+            <p class="text-sm sm:text-base text-charcoal/70 max-w-md font-light">
+              Wired, burn-in tested, and packed to order in our Assam studio. All prices include 18% GST and insured pan-India delivery.
+            </p>
+          </div>
+
+          <!-- Dynamic Products Grid -->
+          <div id="sf-products-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
+            <div class="col-span-full py-16 text-center text-sm text-charcoal/55">Loading Founders' Batch fixtures from studio...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HANDCRAFTED IN ASSAM & ENGINEERING SPECS -->
+      <section id="craft" class="py-20 sm:py-24 bg-charcoal text-cream">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <p class="text-xs font-display uppercase tracking-[0.24em] text-amberGlow font-semibold">Craft &amp; Engineering</p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight">
+                “Jilik” means shimmer.<br />
+                <span class="font-serif italic font-normal text-cream/80">Handcrafted in Assam.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-cream/70 leading-relaxed font-light">
+                In Assamese, <em class="text-cream not-italic font-medium">Jilik (জিলিক)</em> evokes a soft, lingering gleam. We assemble every fixture on demand in our Assam workshop—combining architectural metalwork with fluid 20 mm milky silicone light tubes.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="p-6 rounded-2xl bg-charcoalSoft border border-white/10 space-y-2">
+                <span class="text-xs font-display text-amberGlow font-semibold tracking-widest">01 / DIFFUSER</span>
+                <h3 class="font-display font-semibold text-base">20 mm Milky Silicone</h3>
+                <p class="text-xs sm:text-sm text-cream/65 font-light leading-relaxed">Flexible, anti-yellowing silicone paired with dotless 2700K COB LEDs for an uninterrupted ribbon of warm light.</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-charcoalSoft border border-white/10 space-y-2">
+                <span class="text-xs font-display text-amberGlow font-semibold tracking-widest">02 / STRUCTURE</span>
+                <h3 class="font-display font-semibold text-base">16/19 mm Hollow Metal Rod</h3>
+                <p class="text-xs sm:text-sm text-cream/65 font-light leading-relaxed">Matte-black anodized aluminum and powder-coated steel rods that conceal wiring cleanly inside the frame.</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-charcoalSoft border border-white/10 space-y-2">
+                <span class="text-xs font-display text-amberGlow font-semibold tracking-widest">03 / JOINERY</span>
+                <h3 class="font-display font-semibold text-base">Heat-Resistant Matte PETG</h3>
+                <p class="text-xs sm:text-sm text-cream/65 font-light leading-relaxed">Precision 3D-printed end-caps and collar mounts engineered to resist heat up to 80°C and lock securely.</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-charcoalSoft border border-white/10 space-y-2">
+                <span class="text-xs font-display text-amberGlow font-semibold tracking-widest">04 / DISPATCH</span>
+                <h3 class="font-display font-semibold text-base">Made-to-Order (3–5 Days)</h3>
+                <p class="text-xs sm:text-sm text-cream/65 font-light leading-relaxed">Every lamp undergoes a 4-hour thermal burn-in check before insured pan-India dispatch in foam-lined kraft boxes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNICAL FAQ ACCORDION -->
+      <section id="faq" class="py-20 sm:py-24">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8">
+          <p class="text-xs font-display uppercase tracking-[0.24em] text-amberGlow font-semibold">Support</p>
+          <h2 class="font-display font-bold text-3xl tracking-tight text-charcoal mt-2 mb-8">Frequently Asked Questions</h2>
+
+          <div class="divide-y divide-sand border-y border-sand">
+            <div class="accordion-item open">
+              <button type="button" onclick="toggleFaq(this)" class="w-full py-5 flex items-center justify-between text-left gap-4">
+                <span class="font-display font-semibold text-sm sm:text-base">How long does made-to-order assembly take?</span>
+                <span class="accordion-icon text-xl text-amberGlow transition-transform">+</span>
+              </button>
+              <div class="accordion-content"><div class="accordion-inner">
+                <p class="pb-5 text-sm text-charcoal/70 font-light leading-relaxed">Each Founders' Batch piece is wired, assembled, and burn-in tested in our Assam studio within <strong>3–5 business days</strong> of order confirmation.</p>
+              </div></div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" onclick="toggleFaq(this)" class="w-full py-5 flex items-center justify-between text-left gap-4">
+                <span class="font-display font-semibold text-sm sm:text-base">How does pan-India shipping from Assam work?</span>
+                <span class="accordion-icon text-xl text-amberGlow transition-transform">+</span>
+              </button>
+              <div class="accordion-content"><div class="accordion-inner">
+                <p class="pb-5 text-sm text-charcoal/70 font-light leading-relaxed">We ship pan-India via insured air/surface couriers (Delhivery / BlueDart). Delivery typically takes 4–6 business days after dispatch, and any transit damage reported within 48 hours is replaced free of charge.</p>
+              </div></div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" onclick="toggleFaq(this)" class="w-full py-5 flex items-center justify-between text-left gap-4">
+                <span class="font-display font-semibold text-sm sm:text-base">Are the LED drivers and wiring safe for Indian homes?</span>
+                <span class="accordion-icon text-xl text-amberGlow transition-transform">+</span>
+              </button>
+              <div class="accordion-content"><div class="accordion-inner">
+                <p class="pb-5 text-sm text-charcoal/70 font-light leading-relaxed">Yes. All fixtures run on standard 220–240V AC stepped down to safe low-voltage 12V/24V DC via BIS-certified drivers. Jilik Arc is plug-and-play, while Jilik Loop mounts cleanly to any standard ceiling junction box.</p>
+              </div></div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" onclick="toggleFaq(this)" class="w-full py-5 flex items-center justify-between text-left gap-4">
+                <span class="font-display font-semibold text-sm sm:text-base">Can I request a custom bar length for Jilik Loop?</span>
+                <span class="accordion-icon text-xl text-amberGlow transition-transform">+</span>
+              </button>
+              <div class="accordion-content"><div class="accordion-inner">
+                <p class="pb-5 text-sm text-charcoal/70 font-light leading-relaxed">Because we build every fixture to order in-house, custom bar spans or drop-wire lengths are available on request—just reach out via WhatsApp after placing your order or before checkout.</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- STOREFRONT FOOTER -->
+    <footer class="bg-charcoal text-cream border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+            <g transform="rotate(-35 32 32)">
+              <path d="M12 32C12 24.5 18 20 24.5 23.5C28.5 25.6 31.5 29.8 32 32C32.5 34.2 35.5 38.4 39.5 40.5C46 44 52 39.5 52 32C52 24.5 46 20 39.5 23.5C35.5 25.6 32.5 29.8 32 32C31.5 34.2 28.5 38.4 24.5 40.5C18 44 12 39.5 12 32Z"
+                    stroke="#D4882A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+          <div>
+            <p class="font-display font-bold text-sm tracking-[0.24em]">JILIK LABS</p>
+            <p class="text-xs text-cream/55 mt-0.5">Handcrafted in Assam, India &bull; HSN 9405</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-xs text-cream/65">
+          <span>&copy; <span id="sf-year"></span> Jilik Labs</span>
+          <a href="#admin" onclick="navigateToAdmin(event)" class="text-cream/45 hover:text-amberGlow transition-colors underline underline-offset-4">Admin Portal</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PART 2: PASSWORD-PROTECTED ADMIN PANEL (#admin)                       -->
+  <!-- ===================================================================== -->
+  <div id="admin-view" class="hidden flex-1 flex flex-col min-h-screen bg-cream">
+
+    <!-- A. ADMIN LOGIN GATE -->
+    <div id="admin-login-gate" class="flex-1 flex items-center justify-center p-5 bg-charcoal text-cream">
+      <div class="w-full max-w-md rounded-3xl bg-cream text-charcoal p-8 sm:p-10 shadow-2xl border border-sand space-y-6">
+        <div class="text-center space-y-2">
+          <svg class="w-11 h-11 mx-auto" viewBox="0 0 64 64" fill="none">
+            <g transform="rotate(-35 32 32)">
+              <path d="M12 32C12 24.5 18 20 24.5 23.5C28.5 25.6 31.5 29.8 32 32C32.5 34.2 35.5 38.4 39.5 40.5C46 44 52 39.5 52 32C52 24.5 46 20 39.5 23.5C35.5 25.6 32.5 29.8 32 32C31.5 34.2 28.5 38.4 24.5 40.5C18 44 12 39.5 12 32Z"
+                    stroke="#D4882A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+          <h1 class="font-display font-bold text-xl tracking-[0.18em] uppercase">Jilik Labs Admin</h1>
+          <p class="text-xs text-charcoal/60">Sign in with your Supabase Admin credentials</p>
+        </div>
+
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-[11px] font-display uppercase tracking-wider text-charcoal/65 mb-1">Admin Email</label>
+            <input id="login-email" type="email" required placeholder="founder@jiliklabs.in"
+                   class="w-full px-4 py-3 rounded-xl bg-white border border-sand focus:border-amberGlow focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-[11px] font-display uppercase tracking-wider text-charcoal/65 mb-1">Password</label>
+            <input id="login-password" type="password" required placeholder="••••••••"
+                   class="w-full px-4 py-3 rounded-xl bg-white border border-sand focus:border-amberGlow focus:outline-none text-sm" />
+          </div>
+          <p id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2"></p>
+          <button id="login-submit-btn" type="submit"
+                  class="w-full py-3.5 rounded-full bg-charcoal text-cream hover:bg-amberGlow transition-colors text-xs font-display font-semibold uppercase tracking-[0.2em]">
+            Sign In to Studio
+          </button>
+        </form>
+
+        <div class="text-center pt-2">
+          <a href="#top" onclick="navigateToStorefront(event)" class="text-xs font-display text-charcoal/60 hover:text-amberGlow transition-colors">&larr; Back to Storefront</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. AUTHENTICATED ADMIN WORKSPACE -->
+    <div id="admin-workspace" class="hidden flex-1 flex flex-col">
+      <!-- Top Admin Bar -->
+      <header class="sticky top-0 z-40 bg-charcoal text-cream border-b border-white/10 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 64" fill="none">
+            <g transform="rotate(-35 32 32)">
+              <path d="M12 32C12 24.5 18 20 24.5 23.5C28.5 25.6 31.5 29.8 32 32C32.5 34.2 35.5 38.4 39.5 40.5C46 44 52 39.5 52 32C52 24.5 46 20 39.5 23.5C35.5 25.6 32.5 29.8 32 32C31.5 34.2 28.5 38.4 24.5 40.5C18 44 12 39.5 12 32Z"
+                    stroke="#D4882A" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+          <div class="truncate">
+            <span class="font-display font-bold text-xs sm:text-sm tracking-[0.2em] uppercase block">Jilik Labs CMS</span>
+            <span id="admin-user-email" class="text-[11px] text-cream/60 truncate block">admin@jiliklabs.in</span>
+          </div>
+          <span id="supabase-sync-pill" class="hidden md:inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Supabase Live
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="refreshAllData(true)" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-display uppercase tracking-wider">Refresh</button>
+          <a href="#top" onclick="navigateToStorefront(event)" class="px-3.5 py-1.5 rounded-full bg-amberGlow text-cream hover:bg-amberGlow/90 text-[11px] font-display font-medium uppercase tracking-wider">Live Site</a>
+          <button type="button" onclick="handleAdminSignOut()" class="px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/10 text-[11px] font-display uppercase tracking-wider text-cream/80">Sign Out</button>
+        </div>
+      </header>
+
+      <!-- Admin Tab Navigation -->
+      <nav class="bg-white border-b border-sand px-4 sm:px-6 overflow-x-auto">
+        <div class="max-w-7xl mx-auto flex items-center gap-2 py-2.5 text-xs font-display font-semibold uppercase tracking-wider whitespace-nowrap">
+          <button type="button" data-admin-tab="dashboard" onclick="switchAdminTab('dashboard')" class="admin-tab-btn px-4 py-2 rounded-full bg-charcoal text-cream">Dashboard</button>
+          <button type="button" data-admin-tab="orders" onclick="switchAdminTab('orders')" class="admin-tab-btn px-4 py-2 rounded-full text-charcoal/70 hover:bg-cream">Orders &amp; GST Invoices</button>
+          <button type="button" data-admin-tab="products" onclick="switchAdminTab('products')" class="admin-tab-btn px-4 py-2 rounded-full text-charcoal/70 hover:bg-cream">Products &amp; Pricing</button>
+          <button type="button" data-admin-tab="settings" onclick="switchAdminTab('settings')" class="admin-tab-btn px-4 py-2 rounded-full text-charcoal/70 hover:bg-cream">Storefront &amp; Settings</button>
+        </div>
+      </nav>
+
+      <!-- Admin Main Content -->
+      <main class="flex-1 max-w-7xl w-full mx-auto p-5 sm:p-8 space-y-8">
+
+        <!-- TAB 1: DASHBOARD -->
+        <section id="admin-tab-dashboard" class="admin-tab-panel space-y-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl">Studio Dashboard</h2>
+              <p class="text-sm text-charcoal/60">Live Supabase metrics for Jilik Labs Assam.</p>
+            </div>
+            <button type="button" onclick="openManualOrderModal()" class="px-5 py-2.5 rounded-full bg-charcoal text-cream hover:bg-amberGlow transition-colors text-xs font-display font-semibold uppercase tracking-wider">
+              + Add Manual Order
+            </button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white rounded-2xl border border-sand p-5">
+              <p class="text-[11px] font-display uppercase tracking-wider text-charcoal/55">Total Revenue</p>
+              <p id="kpi-revenue" class="font-display font-bold text-2xl sm:text-3xl mt-2">₹0</p>
+              <p class="text-xs text-charcoal/55 mt-1">GST-inclusive orders</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-sand p-5">
+              <p class="text-[11px] font-display uppercase tracking-wider text-charcoal/55">Total Orders</p>
+              <p id="kpi-total-orders" class="font-display font-bold text-2xl sm:text-3xl mt-2">0</p>
+              <p class="text-xs text-charcoal/55 mt-1">All-time recorded</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-sand p-5">
+              <p class="text-[11px] font-display uppercase tracking-wider text-charcoal/55">Pending Fulfillment</p>
+              <p id="kpi-pending" class="font-display font-bold text-2xl sm:text-3xl mt-2 text-amberGlow">0</p>
+              <p class="text-xs text-charcoal/55 mt-1">Not yet delivered</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-sand p-5">
+              <p class="text-[11px] font-display uppercase tracking-wider text-charcoal/55">Batch Slots Left</p>
+              <p id="kpi-slots" class="font-display font-bold text-2xl sm:text-3xl mt-2">0</p>
+              <p class="text-xs text-charcoal/55 mt-1">Active Founders' Batch</p>
+            </div>
+          </div>
+
+          <!-- Workshop Raw Material Meters (Saved to store_settings) -->
+          <div class="bg-white rounded-2xl border border-sand p-6 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-base">Workshop Raw Material Stock</h3>
+              <p class="text-xs text-charcoal/60">Quick meter adjustments sync directly to Supabase <code class="bg-cream px-1.5 py-0.5 rounded">store_settings</code>.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-cream/60 border border-sand flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-display font-semibold text-sm">20 mm Milky Silicone Tube</p>
+                  <p class="text-xs text-charcoal/60 mt-0.5">Available in Assam workshop</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="adjustRawMaterial('silicone_meters', -0.5)" class="w-8 h-8 rounded-full bg-white border border-sand hover:bg-charcoal hover:text-cream font-bold">&minus;</button>
+                  <span id="dash-silicone-m" class="font-display font-bold text-lg min-w-[54px] text-center">10m</span>
+                  <button type="button" onclick="adjustRawMaterial('silicone_meters', 0.5)" class="w-8 h-8 rounded-full bg-white border border-sand hover:bg-amberGlow hover:text-cream font-bold">+</button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-cream/60 border border-sand flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-display font-semibold text-sm">2700K Dotless LED Strip</p>
+                  <p class="text-xs text-charcoal/60 mt-0.5">Available in Assam workshop</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="adjustRawMaterial('led_meters', -0.5)" class="w-8 h-8 rounded-full bg-white border border-sand hover:bg-charcoal hover:text-cream font-bold">&minus;</button>
+                  <span id="dash-led-m" class="font-display font-bold text-lg min-w-[54px] text-center">10m</span>
+                  <button type="button" onclick="adjustRawMaterial('led_meters', 0.5)" class="w-8 h-8 rounded-full bg-white border border-sand hover:bg-amberGlow hover:text-cream font-bold">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: ORDERS & GST INVOICES -->
+        <section id="admin-tab-orders" class="admin-tab-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl">Orders &amp; GST Invoices</h2>
+              <p class="text-sm text-charcoal/60">Update fulfillment status, tracking IDs, and print HSN 9405 tax invoices.</p>
+            </div>
+            <button type="button" onclick="openManualOrderModal()" class="px-5 py-2.5 rounded-full bg-charcoal text-cream hover:bg-amberGlow transition-colors text-xs font-display font-semibold uppercase tracking-wider">
+              + Add Manual Order
+            </button>
+          </div>
+
+          <!-- Status Filters -->
+          <div id="admin-order-filters" class="flex flex-wrap gap-2"></div>
+
+          <!-- Orders List -->
+          <div id="admin-orders-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 3: PRODUCTS & PRICING -->
+        <section id="admin-tab-products" class="admin-tab-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl">Products &amp; Pricing</h2>
+              <p class="text-sm text-charcoal/60">Manage live fixtures, variants, and Founders' Batch inventory limits.</p>
+            </div>
+            <button type="button" onclick="openProductModal(null)" class="px-5 py-2.5 rounded-full bg-charcoal text-cream hover:bg-amberGlow transition-colors text-xs font-display font-semibold uppercase tracking-wider">
+              + Add New Fixture
+            </button>
+          </div>
+
+          <div id="admin-products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- TAB 4: STOREFRONT & SETTINGS -->
+        <section id="admin-tab-settings" class="admin-tab-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl">Storefront &amp; Settings</h2>
+              <p class="text-sm text-charcoal/60">Edit live copy, payment details, GSTIN, and workshop stock in Supabase.</p>
+            </div>
+          </div>
+
+          <form id="admin-settings-form" class="bg-white rounded-2xl border border-sand p-6 sm:p-8 space-y-5 text-sm">
+            <div>
+              <label class="block text-xs font-display uppercase tracking-wider text-charcoal/65 mb-1.5">Announcement Bar Text</label>
+              <input id="set-announcement" type="text" class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/30 focus:border-amberGlow focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-display uppercase tracking-wider text-charcoal/65 mb-1.5">Hero Headline</label>
+                <input id="set-headline" type="text" class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/30 focus:border-amberGlow focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-display uppercase tracking-wider text-charcoal/65 mb-1.5">WhatsApp Number (with country code)</label>
+                <input id="set-whatsapp" type="text" placeholder="919876543210" class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/30 focus:border-amberGlow focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-display uppercase tracking-wider text-charcoal/65 mb-1.5">Hero Subtext</label>
+              <textarea id="set-subtext" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/30 focus:border-amberGlow focus:outline-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-xs font-display uppercase tracking-wider text-charcoal/65 mb-1.5">UPI ID</label>
+                <input id="set-upi" type="text" placeholder="jiliklabs@okaxis" class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/30 focus:border-amberGlow focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-display uppercase tracking-wider text-charcoal/65 mb-1.5">GSTIN (for Invoices)</label>
+                <input id="set-gstin" type="text" placeholder="18AAAAA0000A1Z5" class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/30 focus:border-amberGlow focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-display uppercase tracking-wider text-charcoal/65 mb-1.5">20mm Silicone (m)</label>
+                <input id="set-silicone" type="number" step="0.5" min="0" class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/30 focus:border-amberGlow focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-display uppercase tracking-wider text-charcoal/65 mb-1.5">2700K LED Strip (m)</label>
+                <input id="set-led" type="number" step="0.5" min="0" class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/30 focus:border-amberGlow focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="pt-3 flex justify-end">
+              <button id="save-settings-btn" type="submit" class="px-7 py-3.5 rounded-full bg-amberGlow text-cream hover:bg-charcoal transition-colors text-xs font-display font-semibold uppercase tracking-[0.18em]">
+                Save Settings to Cloud
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & DRAWERS                                                      -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. SHOPPING BAG SLIDE-OUT DRAWER -->
+  <div id="bag-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-charcoal/55 backdrop-blur-xs" onclick="closeBag()"></div>
+    <aside class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-cream text-charcoal shadow-2xl flex flex-col">
+      <div class="px-6 py-5 border-b border-sand flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-base uppercase tracking-[0.16em]">Your Bag</h2>
+          <p class="text-xs text-charcoal/60 mt-0.5">Handcrafted to order in Assam</p>
+        </div>
+        <button type="button" onclick="closeBag()" class="p-2 rounded-full hover:bg-charcoal/5 text-xl leading-none">&times;</button>
+      </div>
+
+      <div id="bag-items-list" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+
+      <div class="px-6 py-6 border-t border-sand bg-white/80 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-charcoal/65 text-xs">
+            <span>Taxable Value</span>
+            <span id="bag-subtotal">₹0</span>
+          </div>
+          <div class="flex justify-between text-charcoal/65 text-xs">
+            <span>Included GST (18%)</span>
+            <span id="bag-gst">₹0</span>
+          </div>
+          <div class="flex justify-between text-charcoal/65 text-xs">
+            <span>Insured Pan-India Shipping</span>
+            <span class="text-amberGlow font-medium">Free</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-2 border-t border-sand font-display font-bold text-lg">
+            <span>Total</span>
+            <span id="bag-total">₹0</span>
+          </div>
+        </div>
+
+        <button id="open-checkout-btn" type="button" onclick="openCheckoutModal()" disabled
+                class="w-full py-4 rounded-full bg-charcoal text-cream hover:bg-amberGlow disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-xs font-display font-semibold uppercase tracking-[0.2em]">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 2. CUSTOMER CHECKOUT MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-charcoal/65 backdrop-blur-sm" onclick="closeCheckoutModal()"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-3xl bg-cream text-charcoal shadow-2xl border border-sand overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-sand flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base uppercase tracking-[0.16em]">Founders' Batch Checkout</h3>
+          <p class="text-xs text-charcoal/60">Dispatched in 3–5 business days from Assam</p>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="p-1.5 text-xl">&times;</button>
+      </div>
+
+      <!-- Checkout Form -->
+      <form id="checkout-form" class="p-6 space-y-4 overflow-y-auto text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/65 mb-1">Full Name *</label>
+            <input id="co-name" type="text" required placeholder="Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand focus:border-amberGlow focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/65 mb-1">Phone / WhatsApp *</label>
+            <input id="co-phone" type="tel" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand focus:border-amberGlow focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/65 mb-1">Email Address</label>
+          <input id="co-email" type="email" placeholder="aarav@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand focus:border-amberGlow focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/65 mb-1">Shipping Address *</label>
+          <input id="co-address" type="text" required placeholder="Flat / House No., Street, Landmark" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand focus:border-amberGlow focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/65 mb-1">City, State &amp; PIN *</label>
+            <input id="co-citypin" type="text" required placeholder="Bengaluru, Karnataka - 560038" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand focus:border-amberGlow focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/65 mb-1">Payment Method *</label>
+            <select id="co-payment" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand focus:border-amberGlow focus:outline-none">
+              <option value="UPI / Prepaid">UPI / Prepaid</option>
+              <option value="Bank Transfer">Bank Transfer (NEFT/IMPS)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-creamDark flex items-center justify-between">
+          <span class="text-xs text-charcoal/75">Total Payable (Incl. 18% GST)</span>
+          <span id="co-total-display" class="font-display font-bold text-lg">₹0</span>
+        </div>
+
+        <button id="co-submit-btn" type="submit"
+                class="w-full py-4 rounded-full bg-charcoal text-cream hover:bg-amberGlow transition-colors text-xs font-display font-semibold uppercase tracking-[0.2em]">
+          Place Founders' Batch Order
+        </button>
+      </form>
+
+      <!-- Order Confirmation View -->
+      <div id="checkout-confirmation" class="hidden p-7 text-center space-y-5 overflow-y-auto">
+        <div class="w-14 h-14 mx-auto rounded-full bg-amberGlow/15 text-amberGlow flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <div>
+          <p class="text-[11px] font-display uppercase tracking-[0.2em] text-amberGlow font-semibold">Order Received</p>
+          <h4 class="font-display font-bold text-2xl mt-1">Order <span id="conf-order-id"></span></h4>
+          <p class="text-sm text-charcoal/70 mt-1">Total: <strong id="conf-order-total" class="text-charcoal"></strong> (Incl. GST)</p>
+        </div>
+
+        <!-- Optional UPI Copy Box -->
+        <div id="conf-upi-box" class="hidden p-4 rounded-2xl bg-white border border-sand text-left space-y-2">
+          <p class="text-[11px] font-display uppercase tracking-wider text-charcoal/60">Pay via UPI to confirm your build slot</p>
+          <div class="flex items-center justify-between gap-2">
+            <code id="conf-upi-id" class="font-mono text-sm font-semibold text-charcoal"></code>
+            <button type="button" onclick="copyUpiId()" class="px-3 py-1.5 rounded-full bg-charcoal text-cream hover:bg-amberGlow text-[11px] font-display uppercase tracking-wider">Copy UPI</button>
+          </div>
+        </div>
+
+        <!-- Optional WhatsApp Button -->
+        <a id="conf-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="hidden block w-full py-3.5 rounded-full bg-emerald-700 text-white hover:bg-emerald-800 transition-colors text-xs font-display font-semibold uppercase tracking-[0.16em]">
+          Send Order on WhatsApp
+        </a>
+
+        <button type="button" onclick="closeCheckoutModal()" class="w-full py-3 rounded-full border border-charcoal/20 text-xs font-display uppercase tracking-widest hover:bg-charcoal/5">
+          Back to Storefront
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ADMIN PRODUCT ADD/EDIT MODAL -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-charcoal/60 backdrop-blur-xs" onclick="closeProductModal()"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-white rounded-3xl border border-sand shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-sand flex items-center justify-between">
+        <h3 id="pm-heading" class="font-display font-bold text-base">Edit Fixture</h3>
+        <button type="button" onclick="closeProductModal()" class="p-1.5 text-xl">&times;</button>
+      </div>
+      <form id="product-form" class="p-6 space-y-4 overflow-y-auto text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/60 mb-1">Product ID (slug) *</label>
+            <input id="pm-id" type="text" required placeholder="jilik-arc" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/30" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/60 mb-1">Fixture Name *</label>
+            <input id="pm-name" type="text" required placeholder="Jilik Arc" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/30" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/60 mb-1">Tagline</label>
+          <input id="pm-tagline" type="text" placeholder="Sculptural 20 mm Silicone Table & Floor Lamp" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/30" />
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/60 mb-1">Price (₹) *</label>
+            <input id="pm-price" type="number" required min="0" class="w-full px-3 py-2 rounded-xl border border-sand bg-cream/30" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/60 mb-1">MRP (₹)</label>
+            <input id="pm-original-price" type="number" min="0" class="w-full px-3 py-2 rounded-xl border border-sand bg-cream/30" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/60 mb-1">Batch Limit</label>
+            <input id="pm-batch-limit" type="number" min="0" value="15" class="w-full px-3 py-2 rounded-xl border border-sand bg-cream/30" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/60 mb-1">Batch Sold</label>
+            <input id="pm-batch-sold" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-sand bg-cream/30" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/60 mb-1">Image URL (optional — leave blank for SVG preview)</label>
+          <input id="pm-image-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/30" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal/60 mb-1">Description</label>
+          <textarea id="pm-description" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/30"></textarea>
+        </div>
+
+        <!-- Dynamic Variants Editor -->
+        <div class="p-4 rounded-2xl bg-cream/60 border border-sand space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-display uppercase tracking-wider font-semibold text-charcoal/75">Variants ({name, price})</span>
+            <button type="button" onclick="addVariantRow()" class="text-xs font-semibold text-amberGlow hover:underline">+ Add Variant</button>
+          </div>
+          <div id="pm-variants-list" class="space-y-2"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+            <input id="pm-active" type="checkbox" checked class="w-4 h-4 accent-amberGlow" />
+            <span>Active on Live Storefront</span>
+          </label>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-full border border-sand text-xs font-display uppercase">Cancel</button>
+            <button type="submit" class="px-6 py-2 rounded-full bg-charcoal text-cream hover:bg-amberGlow text-xs font-display font-semibold uppercase">Save Fixture</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. ADMIN MANUAL ORDER MODAL -->
+  <div id="manual-order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-charcoal/60 backdrop-blur-xs" onclick="closeManualOrderModal()"></div>
+    <div class="relative z-10 w-full max-w-lg bg-white rounded-3xl border border-sand shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-sand flex items-center justify-between">
+        <h3 class="font-display font-bold text-base">Add Manual Order (IG / WhatsApp)</h3>
+        <button type="button" onclick="closeManualOrderModal()" class="p-1.5 text-xl">&times;</button>
+      </div>
+      <form id="manual-order-form" class="p-6 space-y-3.5 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="mo-name" type="text" required placeholder="Customer Name *" class="px-3.5 py-2.5 rounded-xl border border-sand bg-cream/30" />
+          <input id="mo-phone" type="tel" required placeholder="Phone / WhatsApp *" class="px-3.5 py-2.5 rounded-xl border border-sand bg-cream/30" />
+        </div>
+        <input id="mo-address" type="text" required placeholder="Street Address *" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/30" />
+        <input id="mo-citypin" type="text" required placeholder="City, State - PIN *" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/30" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <select id="mo-item" class="sm:col-span-2 px-3 py-2.5 rounded-xl border border-sand bg-cream/30"></select>
+          <input id="mo-qty" type="number" min="1" value="1" class="px-3 py-2.5 rounded-xl border border-sand bg-cream/30" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <select id="mo-payment-status" class="px-3 py-2.5 rounded-xl border border-sand bg-cream/30">
+            <option value="Paid">Paid</option>
+            <option value="Pending Verification">Pending Verification</option>
+          </select>
+          <input id="mo-notes" type="text" placeholder="Notes (e.g. IG DM)" class="px-3 py-2.5 rounded-xl border border-sand bg-cream/30" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeManualOrderModal()" class="px-4 py-2 rounded-full border border-sand text-xs font-display uppercase">Cancel</button>
+          <button type="submit" class="px-6 py-2 rounded-full bg-charcoal text-cream hover:bg-amberGlow text-xs font-display font-semibold uppercase">Create Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. PRINTABLE GST INVOICE MODAL -->
+  <div id="invoice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-charcoal/70 no-print" onclick="closeInvoiceModal()"></div>
+    <div id="printable-invoice" class="relative z-10 w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-8 max-h-[90vh] overflow-y-auto text-sm text-charcoal"></div>
+  </div>
+
+  <!-- 6. CUSTOM CONFIRM MODAL (NO alert/confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-charcoal/60" onclick="closeConfirmModal()"></div>
+    <div class="relative z-10 w-full max-w-sm bg-white rounded-2xl p-6 space-y-4 shadow-xl border border-sand">
+      <h4 class="font-display font-bold text-base">Confirm Action</h4>
+      <p id="confirm-message" class="text-sm text-charcoal/75"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-full border border-sand text-xs font-display uppercase">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-5 py-2 rounded-full bg-red-600 text-white text-xs font-display font-semibold uppercase">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-charcoal text-cream text-xs font-display tracking-wider shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & LIVE SUPABASE INTEGRATION                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. SUPABASE CLIENT CONFIGURATION
+    // -----------------------------------------------------------------------
+    const SUPABASE_URL = "https://svopogaluticbhfmhhex.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_1a25pvMzAvAo7xs0ToTbew_jTxXhNYR";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Global App State
+    const state = {
+      settings: {
+        id: 1,
+        announcement_bar: "Founders' Batch — Handcrafted to Order in Assam | Ships in 3–5 Days",
+        hero_headline: "Sculptural Light, Drawn in Warmth.",
+        hero_subtext: "Minimalist 20 mm milky silicone LED fixtures with a dotless 2700K glow.",
+        whatsapp_number: "",
+        upi_id: "",
+        gstin: "",
+        silicone_meters: 10,
+        led_meters: 10
+      },
+      products: [],
+      orders: [],
+      cart: [],
+      selectedVariantIdx: {}, // productId -> index
+      productLightOn: {},     // productId -> boolean
+      heroEvening: true,
+      orderFilter: "All",
+      session: null
+    };
+
+    document.getElementById("sf-year").textContent = new Date().getFullYear();
+
+    // -----------------------------------------------------------------------
+    // 2. UTILITIES (INR FORMAT, TOAST, CLIPBOARD, SYNC STATUS)
+    // -----------------------------------------------------------------------
+    function formatINR(amount) {
+      return "₹" + Number(amount || 0).toLocaleString("en-IN");
+    }
+
+    let toastTimer;
+    function showToast(message, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full text-xs font-display tracking-wider shadow-xl transition-all duration-300 ${isError ? "bg-red-700 text-white" : "bg-charcoal text-cream"}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "pointer-events-none");
+      }, 2800);
+    }
+
+    function setSyncStatus(ok, label) {
+      const pill = document.getElementById("supabase-sync-pill");
+      if (!pill) return;
+      pill.className = `hidden md:inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] ${ok ? "text-emerald-300" : "text-red-300"}`;
+      pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${ok ? "bg-emerald-400" : "bg-red-400"}"></span>${label}`;
+    }
+
+    function copyUpiId() {
+      const upi = state.settings.upi_id;
+      if (!upi) return;
+      const temp = document.createElement("textarea");
+      temp.value = upi;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("UPI ID copied: " + upi);
+      } catch (e) {
+        showToast("Copy failed — please copy manually", true);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. ROUTING (STOREFRONT vs #admin)
+    // -----------------------------------------------------------------------
+    function handleRoute() {
+      const isAdmin = window.location.hash === "#admin";
+      document.getElementById("storefront-view").classList.toggle("hidden", isAdmin);
+      document.getElementById("admin-view").classList.toggle("hidden", !isAdmin);
+      if (isAdmin) {
+        checkAdminAuth();
+      }
+    }
+
+    function navigateToAdmin(e) {
+      if (e) e.preventDefault();
+      window.location.hash = "#admin";
+      handleRoute();
+    }
+
+    function navigateToStorefront(e) {
+      if (e) e.preventDefault();
+      history.replaceState(null, "", window.location.pathname);
+      handleRoute();
+      renderStorefront();
+    }
+
+    window.addEventListener("hashchange", handleRoute);
+
+    // Mobile Nav Toggle
+    document.getElementById("mobile-nav-btn").addEventListener("click", () => {
+      document.getElementById("mobile-nav-menu").classList.toggle("hidden");
+    });
+    document.querySelectorAll("#mobile-nav-menu a").forEach(a => {
+      a.addEventListener("click", () => document.getElementById("mobile-nav-menu").classList.add("hidden"));
+    });
+
+    function toggleFaq(btn) {
+      btn.closest(".accordion-item").classList.toggle("open");
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. DATA FETCHING FROM SUPABASE
+    // -----------------------------------------------------------------------
+    async function loadPublicData() {
+      try {
+        const [settingsRes, productsRes] = await Promise.all([
+          supabaseClient.from("store_settings").select("*").eq("id", 1).maybeSingle(),
+          supabaseClient.from("products").select("*").order("created_at", { ascending: true })
+        ]);
+
+        if (settingsRes.error) throw settingsRes.error;
+        if (productsRes.error) throw productsRes.error;
+
+        if (settingsRes.data) {
+          state.settings = { ...state.settings, ...settingsRes.data };
+        }
+        state.products = productsRes.data || [];
+        renderStorefront();
+        setSyncStatus(true, "Supabase Live");
+      } catch (err) {
+        console.error("Public fetch error:", err);
+        setSyncStatus(false, "Sync Error");
+        showToast("Could not load live data from Supabase", true);
+      }
+    }
+
+    async function loadAdminOrders() {
+      if (!state.session) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from("orders")
+          .select("*")
+          .order("created_at", { ascending: false });
+        if (error) throw error;
+        state.orders = data || [];
+        renderAdminDashboard();
+        renderAdminOrders();
+        setSyncStatus(true, "Supabase Live");
+      } catch (err) {
+        console.error("Orders fetch error:", err);
+        setSyncStatus(false, "Sync Error");
+        showToast("Failed to load orders: " + err.message, true);
+      }
+    }
+
+    async function refreshAllData(notify = false) {
+      await loadPublicData();
+      if (state.session) {
+        await loadAdminOrders();
+        renderAdminProducts();
+        populateSettingsForm();
+      }
+      if (notify) showToast("Synced with Supabase");
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. STOREFRONT RENDERING & INTERACTIONS
+    // -----------------------------------------------------------------------
+    // Hero Evening / Daylight Toggle
+    document.getElementById("hero-mode-toggle").addEventListener("click", () => {
+      state.heroEvening = !state.heroEvening;
+      const stage = document.getElementById("hero-stage");
+      const bloom = document.getElementById("hero-bloom");
+      const tube = document.getElementById("hero-tube-main");
+      const core = document.getElementById("hero-tube-core");
+      const dot = document.getElementById("hero-mode-dot");
+      const label = document.getElementById("hero-mode-label");
+      const tLabel = document.getElementById("hero-toggle-label");
+      const pill = document.getElementById("hero-toggle-pill");
+      const knob = document.getElementById("hero-toggle-knob");
+      const btn = document.getElementById("hero-mode-toggle");
+      const footer = document.getElementById("hero-footer-bar");
+
+      if (state.heroEvening) {
+        stage.classList.remove("bg-[#EFE9DC]", "text-charcoal");
+        stage.classList.add("bg-charcoal", "text-cream");
+        bloom.classList.replace("opacity-0", "opacity-100");
+        tube.setAttribute("stroke", "#FFF1D6");
+        tube.classList.replace("tube-off", "tube-glow");
+        core.classList.replace("opacity-0", "opacity-100");
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amberWarm shadow-[0_0_12px_#FFBE6B] transition-all";
+        label.textContent = "Evening • 2700K Glow";
+        label.className = "text-[11px] font-display uppercase tracking-[0.2em] text-cream/80";
+        tLabel.textContent = "Daylight";
+        btn.classList.remove("bg-charcoal/10", "border-charcoal/15", "text-charcoal");
+        btn.classList.add("bg-white/10", "border-white/15", "text-cream");
+        pill.classList.replace("bg-charcoal/30", "bg-amberGlow/90");
+        knob.classList.replace("translate-x-0", "translate-x-4");
+        footer.classList.replace("border-charcoal/10", "border-white/10");
+      } else {
+        stage.classList.remove("bg-charcoal", "text-cream");
+        stage.classList.add("bg-[#EFE9DC]", "text-charcoal");
+        bloom.classList.replace("opacity-100", "opacity-0");
+        tube.setAttribute("stroke", "#FAF7F0");
+        tube.classList.replace("tube-glow", "tube-off");
+        core.classList.replace("opacity-100", "opacity-0");
+        dot.className = "w-2.5 h-2.5 rounded-full bg-charcoal/35 transition-all";
+        label.textContent = "Daylight • Unlit Silicone";
+        label.className = "text-[11px] font-display uppercase tracking-[0.2em] text-charcoal/70";
+        tLabel.textContent = "2700K Glow";
+        btn.classList.remove("bg-white/10", "border-white/15", "text-cream");
+        btn.classList.add("bg-charcoal/10", "border-charcoal/15", "text-charcoal");
+        pill.classList.replace("bg-amberGlow/90", "bg-charcoal/30");
+        knob.classList.replace("translate-x-4", "translate-x-0");
+        footer.classList.replace("border-white/10", "border-charcoal/10");
+      }
+    });
+
+    function getProductSvg(product, isOn) {
+      const isLoop = (product.id || "").toLowerCase().includes("loop") || (product.name || "").toLowerCase().includes("loop");
+      const strokeColor = isOn ? "#FFF1D6" : "#FAF7F0";
+      const glowClass = isOn ? "tube-glow" : "tube-off";
+      const coreOpacity = isOn ? "0.75" : "0";
+
+      if (isLoop) {
+        return `
+          <svg class="w-full max-w-[360px] h-auto" viewBox="0 0 420 210" fill="none">
+            <rect x="160" y="10" width="100" height="8" rx="2.5" fill="#2A2A2A" />
+            <line x1="176" y1="18" x2="145" y2="104" stroke="#6E6A63" stroke-width="1.2" />
+            <line x1="244" y1="18" x2="275" y2="104" stroke="#6E6A63" stroke-width="1.2" />
+            <rect x="35" y="100" width="350" height="10" rx="5" fill="#1F1F1F" stroke="#3A3A3A" />
+            <rect x="24" y="97" width="20" height="16" rx="4" fill="#121212" />
+            <rect x="376" y="97" width="20" height="16" rx="4" fill="#121212" />
+            <path d="M42 110 C 82 182, 145 178, 178 105 C 208 40, 245 182, 295 176 C 335 170, 360 138, 378 110"
+                  stroke="${strokeColor}" stroke-width="11" stroke-linecap="round" class="${glowClass}" />
+            <path d="M42 110 C 82 182, 145 178, 178 105 C 208 40, 245 182, 295 176 C 335 170, 360 138, 378 110"
+                  stroke="#FFFFFF" stroke-opacity="${coreOpacity}" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+      return `
+        <svg class="h-60 sm:h-64 w-auto" viewBox="0 0 220 280" fill="none">
+          <ellipse cx="110" cy="258" rx="52" ry="10" fill="#141414" stroke="#363636" />
+          <rect x="106" y="24" width="8" height="234" rx="4" fill="#1E1E1E" stroke="#3D3D3D" />
+          <path d="M110 38 C 56 60, 62 120, 110 148 C 158 176, 156 226, 110 246"
+                stroke="${strokeColor}" stroke-width="12" stroke-linecap="round" class="${glowClass}" />
+          <path d="M110 38 C 56 60, 62 120, 110 148 C 158 176, 156 226, 110 246"
+                stroke="#FFFFFF" stroke-opacity="${coreOpacity}" stroke-width="3.5" stroke-linecap="round" />
+          <rect x="103" y="33" width="14" height="9" rx="2.5" fill="#121212" />
+          <rect x="103" y="143" width="14" height="9" rx="2.5" fill="#121212" />
+        </svg>
+      `;
+    }
+
+    function renderStorefront() {
+      const s = state.settings;
+      document.getElementById("sf-announcement-bar").textContent = s.announcement_bar || "";
+      document.getElementById("sf-announcement-bar").classList.toggle("hidden", !s.announcement_bar);
+      document.getElementById("sf-hero-headline").textContent = s.hero_headline || "Sculptural Light, Drawn in Warmth.";
+      document.getElementById("sf-hero-subtext").textContent = s.hero_subtext || "";
+
+      const activeProducts = state.products.filter(p => p.is_active !== false);
+      const grid = document.getElementById("sf-products-grid");
+
+      if (!activeProducts.length) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-charcoal/55">No active fixtures available right now.</div>`;
+        return;
+      }
+
+      grid.innerHTML = activeProducts.map(p => {
+        const variants = Array.isArray(p.variants) && p.variants.length
+          ? p.variants
+          : [{ name: "Standard Edition", price: p.price }];
+        const selIdx = state.selectedVariantIdx[p.id] ?? 0;
+        const activeVar = variants[selIdx] || variants[0];
+        const isOn = state.productLightOn[p.id] !== false;
+        const slotsLeft = Math.max(0, (p.batch_limit || 0) - (p.batch_sold || 0));
+
+        const stageVisual = p.image_url
+          ? `<img src="${p.image_url}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
+          : getProductSvg(p, isOn);
+
+        return `
+          <article class="rounded-3xl bg-white/80 border border-sand overflow-hidden shadow-soft flex flex-col">
+            <div class="relative h-80 sm:h-88 ${isOn ? "bg-charcoal text-cream" : "bg-[#EAE3D5] text-charcoal"} transition-colors duration-500 flex items-center justify-center p-6 overflow-hidden">
+              ${!p.image_url ? `<div class="ambient-radial absolute inset-0 pointer-events-none ${isOn ? "opacity-100" : "opacity-0"}"></div>` : ""}
+              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full ${isOn ? "bg-white/10 text-cream" : "bg-charcoal/10 text-charcoal"} backdrop-blur-md text-[10px] font-display uppercase tracking-[0.16em]">
+                Founders' Batch &bull; ${slotsLeft} Left
+              </span>
+              ${!p.image_url ? `
+                <button type="button" onclick="toggleCardLight('${p.id}')"
+                        class="absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full ${isOn ? "bg-white/10 text-cream border-white/15" : "bg-charcoal/10 text-charcoal border-charcoal/15"} border text-[10px] font-display uppercase tracking-wider">
+                  <span class="w-2 h-2 rounded-full ${isOn ? "bg-amberWarm shadow-[0_0_8px_#FFBE6B]" : "bg-charcoal/35"}"></span>
+                  ${isOn ? "2700K On" : "Off"}
+                </button>
+              ` : ""}
+              <div class="relative z-10 w-full h-full flex items-center justify-center">${stageVisual}</div>
+            </div>
+
+            <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div>
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 class="font-display font-bold text-2xl text-charcoal">${p.name}</h3>
+                    <p class="text-xs sm:text-sm text-charcoal/60 mt-1">${p.tagline || ""}</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <p class="font-display font-bold text-2xl text-charcoal">${formatINR(activeVar.price)}</p>
+                    ${p.original_price && p.original_price > activeVar.price ? `<p class="text-xs line-through text-charcoal/40">${formatINR(p.original_price)}</p>` : ""}
+                  </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-charcoal/70 leading-relaxed mt-4 font-light">${p.description || ""}</p>
+
+                <div class="mt-5">
+                  <p class="text-[10px] font-display uppercase tracking-[0.18em] text-charcoal/55 mb-2">Select Edition</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${variants.map((v, i) => `
+                      <button type="button" onclick="selectCardVariant('${p.id}', ${i})"
+                              class="px-3.5 py-2.5 rounded-xl text-left text-xs border transition-all ${i === selIdx ? "bg-charcoal text-cream border-charcoal font-medium" : "bg-cream/60 border-sand hover:border-charcoal/40 text-charcoal"}">
+                        <span class="block font-display">${v.name}</span>
+                        <span class="opacity-75 text-[11px]">${formatINR(v.price)}</span>
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" onclick="addToBag('${p.id}')"
+                      class="w-full py-4 rounded-full bg-charcoal text-cream hover:bg-amberGlow transition-colors duration-300 text-xs font-display font-semibold uppercase tracking-[0.2em]">
+                Add to Bag &bull; ${formatINR(activeVar.price)}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectCardVariant(productId, idx) {
+      state.selectedVariantIdx[productId] = idx;
+      renderStorefront();
+    }
+
+    function toggleCardLight(productId) {
+      state.productLightOn[productId] = state.productLightOn[productId] === false ? true : false;
+      renderStorefront();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. SHOPPING BAG & CUSTOMER CHECKOUT (REAL SUPABASE INSERT)
+    // -----------------------------------------------------------------------
+    function openBag() {
+      renderBag();
+      const d = document.getElementById("bag-drawer");
+      d.classList.remove("hidden");
+      requestAnimationFrame(() => d.classList.add("drawer-open"));
+    }
+
+    function closeBag() {
+      const d = document.getElementById("bag-drawer");
+      d.classList.remove("drawer-open");
+      setTimeout(() => d.classList.add("hidden"), 300);
+    }
+
+    document.getElementById("open-bag-btn").addEventListener("click", openBag);
+
+    function addToBag(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      const variants = Array.isArray(p.variants) && p.variants.length ? p.variants : [{ name: "Standard", price: p.price }];
+      const v = variants[state.selectedVariantIdx[productId] ?? 0] || variants[0];
+      const key = `${p.id}__${v.name}`;
+      const existing = state.cart.find(i => i.key === key);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ key, product_id: p.id, name: p.name, variant: v.name, price: Number(v.price), qty: 1 });
+      renderBag();
+      showToast(`${p.name} added to bag`);
+      openBag();
+    }
+
+    function updateBagQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      renderBag();
+    }
+
+    function getBagTotals() {
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const subtotal = Math.round(total / 1.18);
+      const gst = total - subtotal;
+      return { subtotal, gst, total };
+    }
+
+    function renderBag() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const { subtotal, gst, total } = getBagTotals();
+
+      document.getElementById("bag-count-badge").textContent = count;
+      document.getElementById("bag-subtotal").textContent = formatINR(subtotal);
+      document.getElementById("bag-gst").textContent = formatINR(gst);
+      document.getElementById("bag-total").textContent = formatINR(total);
+      document.getElementById("open-checkout-btn").disabled = count === 0;
+
+      const container = document.getElementById("bag-items-list");
+      if (!count) {
+        container.innerHTML = `<div class="py-16 text-center text-sm text-charcoal/55">Your shopping bag is empty.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-white border border-sand flex items-center justify-between gap-3">
+          <div>
+            <p class="font-display font-semibold text-sm">${item.name}</p>
+            <p class="text-xs text-charcoal/60 mt-0.5">${item.variant}</p>
+            <p class="font-display font-semibold text-sm text-amberGlow mt-1">${formatINR(item.price)}</p>
+          </div>
+          <div class="flex items-center gap-2 bg-cream rounded-full p-1 border border-sand">
+            <button type="button" onclick="updateBagQty(${idx}, -1)" class="w-7 h-7 rounded-full hover:bg-charcoal/10 font-semibold">&minus;</button>
+            <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+            <button type="button" onclick="updateBagQty(${idx}, 1)" class="w-7 h-7 rounded-full hover:bg-charcoal/10 font-semibold">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCheckoutModal() {
+      closeBag();
+      const { total } = getBagTotals();
+      document.getElementById("co-total-display").textContent = formatINR(total);
+      document.getElementById("checkout-form").classList.remove("hidden");
+      document.getElementById("checkout-confirmation").classList.add("hidden");
+      const m = document.getElementById("checkout-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeCheckoutModal() {
+      const m = document.getElementById("checkout-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.cart.length) return;
+
+      const btn = document.getElementById("co-submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Placing Order...";
+
+      const { subtotal, gst, total } = getBagTotals();
+      const orderId = "JL-" + Date.now().toString().slice(-6) + "-" + Math.floor(10 + Math.random() * 90);
+
+      const orderPayload = {
+        id: orderId,
+        customer_name: document.getElementById("co-name").value.trim(),
+        customer_phone: document.getElementById("co-phone").value.trim(),
+        customer_email: document.getElementById("co-email").value.trim(),
+        shipping_address: document.getElementById("co-address").value.trim(),
+        city_state_pin: document.getElementById("co-citypin").value.trim(),
+        items: state.cart.map(({ product_id, name, variant, price, qty }) => ({ product_id, name, variant, price, qty })),
+        subtotal: subtotal,
+        gst_amount: gst,
+        total_amount: total,
+        payment_method: document.getElementById("co-payment").value,
+        payment_status: "Pending Verification",
+        fulfillment_status: "Order Received",
+        tracking_id: "",
+        notes: ""
+      };
+
+      try {
+        // IMPORTANT: Do NOT chain .select() here because anon users only have INSERT permission on orders
+        const { error } = await supabaseClient.from("orders").insert([orderPayload]);
+        if (error) throw error;
+
+        // Populate confirmation view
+        document.getElementById("conf-order-id").textContent = orderId;
+        document.getElementById("conf-order-total").textContent = formatINR(total);
+
+        const upiBox = document.getElementById("conf-upi-box");
+        if (state.settings.upi_id) {
+          document.getElementById("conf-upi-id").textContent = state.settings.upi_id;
+          upiBox.classList.remove("hidden");
+        } else {
+          upiBox.classList.add("hidden");
+        }
+
+        const waBtn = document.getElementById("conf-wa-btn");
+        const waNum = (state.settings.whatsapp_number || "").replace(/[^0-9]/g, "");
+        if (waNum) {
+          const itemSummary = orderPayload.items.map(i => `${i.name} (${i.variant}) x${i.qty}`).join(", ");
+          const msg = encodeURIComponent(
+            `Hi Jilik Labs! I just placed Order ${orderId}.\nItems: ${itemSummary}\nTotal: ${formatINR(total)}\nName: ${orderPayload.customer_name}\nAddress: ${orderPayload.shipping_address}, ${orderPayload.city_state_pin}`
+          );
+          waBtn.href = `https://wa.me/${waNum}?text=${msg}`;
+          waBtn.classList.remove("hidden");
+        } else {
+          waBtn.classList.add("hidden");
+        }
+
+        state.cart = [];
+        renderBag();
+        e.target.reset();
+        document.getElementById("checkout-form").classList.add("hidden");
+        document.getElementById("checkout-confirmation").classList.remove("hidden");
+        showToast("Order placed successfully!");
+      } catch (err) {
+        console.error("Order insert failed:", err);
+        showToast("Order failed: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Place Founders' Batch Order";
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 7. ADMIN AUTHENTICATION (SUPABASE AUTH)
+    // -----------------------------------------------------------------------
+    async function checkAdminAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      state.session = session;
+      const gate = document.getElementById("admin-login-gate");
+      const workspace = document.getElementById("admin-workspace");
+
+      if (session) {
+        gate.classList.add("hidden");
+        workspace.classList.remove("hidden");
+        document.getElementById("admin-user-email").textContent = session.user.email;
+        await refreshAllData(false);
+      } else {
+        gate.classList.remove("hidden");
+        workspace.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("login-error");
+      const btn = document.getElementById("login-submit-btn");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = "Sign In to Studio";
+
+      if (error) {
+        errEl.textContent = error.message;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      state.session = data.session;
+      e.target.reset();
+      showToast("Welcome back to Jilik Labs Admin");
+      checkAdminAuth();
+    });
+
+    async function handleAdminSignOut() {
+      await supabaseClient.auth.signOut();
+      state.session = null;
+      state.orders = [];
+      showToast("Signed out");
+      checkAdminAuth();
+    }
+
+    // Admin Tab Switching
+    function switchAdminTab(tab) {
+      document.querySelectorAll(".admin-tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`admin-tab-${tab}`).classList.remove("hidden");
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        const active = btn.dataset.adminTab === tab;
+        btn.className = `admin-tab-btn px-4 py-2 rounded-full transition-colors ${active ? "bg-charcoal text-cream" : "text-charcoal/70 hover:bg-cream"}`;
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. ADMIN TAB 1: DASHBOARD & RAW MATERIALS
+    // -----------------------------------------------------------------------
+    function renderAdminDashboard() {
+      const totalRev = state.orders.reduce((s, o) => s + Number(o.total_amount || 0), 0);
+      const pending = state.orders.filter(o => o.fulfillment_status !== "Delivered").length;
+      const slotsLeft = state.products
+        .filter(p => p.is_active !== false)
+        .reduce((s, p) => s + Math.max(0, (p.batch_limit || 0) - (p.batch_sold || 0)), 0);
+
+      document.getElementById("kpi-revenue").textContent = formatINR(totalRev);
+      document.getElementById("kpi-total-orders").textContent = state.orders.length;
+      document.getElementById("kpi-pending").textContent = pending;
+      document.getElementById("kpi-slots").textContent = slotsLeft;
+      document.getElementById("dash-silicone-m").textContent = `${state.settings.silicone_meters ?? 0}m`;
+      document.getElementById("dash-led-m").textContent = `${state.settings.led_meters ?? 0}m`;
+    }
+
+    async function adjustRawMaterial(field, delta) {
+      const current = Number(state.settings[field] || 0);
+      const nextVal = Math.max(0, Math.round((current + delta) * 10) / 10);
+      state.settings[field] = nextVal;
+      renderAdminDashboard();
+      populateSettingsForm();
+
+      const { error } = await supabaseClient
+        .from("store_settings")
+        .update({ [field]: nextVal, updated_at: new Date().toISOString() })
+        .eq("id", 1);
+
+      if (error) {
+        showToast("Stock update failed: " + error.message, true);
+      } else {
+        showToast("Workshop stock saved");
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. ADMIN TAB 2: ORDERS & GST INVOICES
+    // -----------------------------------------------------------------------
+    function renderAdminOrders() {
+      const statuses = ["All", "Order Received", "Assembling", "QC Burn-In", "Shipped", "Delivered"];
+      document.getElementById("admin-order-filters").innerHTML = statuses.map(st => `
+        <button type="button" onclick="setOrderFilter('${st}')"
+                class="px-3.5 py-1.5 rounded-full text-xs font-display transition-colors ${state.orderFilter === st ? "bg-charcoal text-cream" : "bg-white border border-sand text-charcoal/70 hover:border-charcoal"}">
+          ${st}
+        </button>
+      `).join("");
+
+      const filtered = state.orderFilter === "All"
+        ? state.orders
+        : state.orders.filter(o => o.fulfillment_status === state.orderFilter);
+
+      const listEl = document.getElementById("admin-orders-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-sand p-10 text-center text-sm text-charcoal/55">No orders found in this filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(o => `
+        <div class="bg-white rounded-2xl border border-sand p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sand pb-3.5">
+            <div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="font-display font-bold text-base">${o.id}</span>
+                <span class="text-xs text-charcoal/55">${new Date(o.created_at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+              </div>
+              <p class="text-sm font-medium mt-1">${o.customer_name} &bull; <span class="text-charcoal/70">${o.customer_phone}</span></p>
+              <p class="text-xs text-charcoal/60">${o.shipping_address}${o.city_state_pin ? ", " + o.city_state_pin : ""}</p>
+            </div>
+            <div class="sm:text-right">
+              <p class="font-display font-bold text-xl text-charcoal">${formatINR(o.total_amount)}</p>
+              <p class="text-[11px] text-charcoal/55">${o.payment_method || "UPI"}</p>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1 bg-cream/50 p-3.5 rounded-xl border border-sand/60">
+            ${(o.items || []).map(i => `<div class="flex justify-between"><span>${i.name} (${i.variant}) &times; ${i.qty}</span><strong>${formatINR(i.price * i.qty)}</strong></div>`).join("")}
+          </div>
+
+          <!-- Inline Update Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal/55 mb-1">Payment Status</label>
+              <select id="ord-pay-${o.id}" class="w-full px-3 py-2 rounded-xl border border-sand bg-cream/30">
+                ${["Pending Verification", "Paid", "Refunded"].map(v => `<option value="${v}" ${o.payment_status === v ? "selected" : ""}>${v}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal/55 mb-1">Fulfillment Status</label>
+              <select id="ord-ful-${o.id}" class="w-full px-3 py-2 rounded-xl border border-sand bg-cream/30">
+                ${["Order Received", "Assembling", "QC Burn-In", "Shipped", "Delivered"].map(v => `<option value="${v}" ${o.fulfillment_status === v ? "selected" : ""}>${v}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal/55 mb-1">Tracking ID</label>
+              <input id="ord-trk-${o.id}" type="text" value="${o.tracking_id || ""}" placeholder="AWB / Courier ID" class="w-full px-3 py-2 rounded-xl border border-sand bg-cream/30" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal/55 mb-1">Internal Notes</label>
+              <input id="ord-not-${o.id}" type="text" value="${o.notes || ""}" placeholder="Workshop note..." class="w-full px-3 py-2 rounded-xl border border-sand bg-cream/30" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+            <button type="button" onclick="openGstInvoice('${o.id}')" class="px-4 py-2 rounded-full border border-charcoal text-charcoal hover:bg-charcoal hover:text-cream transition-colors text-xs font-display font-semibold uppercase tracking-wider">
+              Print GST Invoice
+            </button>
+            <button type="button" onclick="saveOrderUpdate('${o.id}')" class="px-5 py-2 rounded-full bg-amberGlow text-cream hover:bg-charcoal transition-colors text-xs font-display font-semibold uppercase tracking-wider">
+              Save Order
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setOrderFilter(st) {
+      state.orderFilter = st;
+      renderAdminOrders();
+    }
+
+    async function saveOrderUpdate(orderId) {
+      const payload = {
+        payment_status: document.getElementById(`ord-pay-${orderId}`).value,
+        fulfillment_status: document.getElementById(`ord-ful-${orderId}`).value,
+        tracking_id: document.getElementById(`ord-trk-${orderId}`).value.trim(),
+        notes: document.getElementById(`ord-not-${orderId}`).value.trim()
+      };
+
+      const { error } = await supabaseClient.from("orders").update(payload).eq("id", orderId);
+      if (error) {
+        showToast("Update failed: " + error.message, true);
+      } else {
+        showToast(`Order ${orderId} updated`);
+        await loadAdminOrders();
+      }
+    }
+
+    // Printable Indian GST Tax Invoice (HSN 9405)
+    function openGstInvoice(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      const taxable = o.subtotal || Math.round(o.total_amount / 1.18);
+      const gst = o.gst_amount ?? (o.total_amount - taxable);
+
+      document.getElementById("printable-invoice").innerHTML = `
+        <div class="flex justify-between items-start border-b border-charcoal/20 pb-5">
+          <div>
+            <h2 class="font-display font-bold text-2xl tracking-[0.2em]">JILIK LABS</h2>
+            <p class="text-xs text-charcoal/70 mt-1">Sculptural Architectural Lighting &bull; Assam, India</p>
+            <p class="text-xs text-charcoal/70">GSTIN: <strong>${state.settings.gstin || "Pending / Unregistered"}</strong></p>
+            <p class="text-xs text-charcoal/70">HSN Code: <strong>9405</strong> (LED Luminaires &amp; Fittings)</p>
+          </div>
+          <div class="text-right">
+            <p class="font-display font-bold text-sm uppercase tracking-wider">Tax Invoice</p>
+            <p class="text-xs mt-1">Invoice #: <strong>${o.id}</strong></p>
+            <p class="text-xs">Date: ${new Date(o.created_at).toLocaleDateString("en-IN")}</p>
+            <p class="text-xs">Payment: ${o.payment_status}</p>
+          </div>
+        </div>
+
+        <div class="py-4 border-b border-charcoal/10 text-xs space-y-1">
+          <p class="font-display uppercase tracking-wider text-charcoal/55">Bill To / Ship To</p>
+          <p class="font-semibold text-sm">${o.customer_name}</p>
+          <p>${o.shipping_address}${o.city_state_pin ? ", " + o.city_state_pin : ""}</p>
+          <p>Phone: ${o.customer_phone}${o.customer_email ? " | Email: " + o.customer_email : ""}</p>
+        </div>
+
+        <table class="w-full text-left text-xs my-5">
+          <thead class="border-b border-charcoal/20 font-display uppercase text-charcoal/60">
+            <tr>
+              <th class="py-2">Fixture &amp; Edition</th>
+              <th class="py-2">HSN</th>
+              <th class="py-2 text-center">Qty</th>
+              <th class="py-2 text-right">Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-charcoal/10">
+            ${(o.items || []).map(i => `
+              <tr>
+                <td class="py-2.5">${i.name} — ${i.variant}</td>
+                <td class="py-2.5">9405</td>
+                <td class="py-2.5 text-center">${i.qty}</td>
+                <td class="py-2.5 text-right">${formatINR(i.price * i.qty)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+
+        <div class="border-t border-charcoal/20 pt-4 space-y-1.5 text-xs max-w-xs ml-auto">
+          <div class="flex justify-between"><span>Taxable Value:</span><span>${formatINR(taxable)}</span></div>
+          <div class="flex justify-between"><span>IGST / CGST+SGST (18%):</span><span>${formatINR(gst)}</span></div>
+          <div class="flex justify-between font-display font-bold text-base pt-2 border-t border-charcoal/20">
+            <span>Grand Total:</span><span>${formatINR(o.total_amount)}</span>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-charcoal/55 mt-8">Thank you for supporting handcrafted lighting from Assam. 1-Year warranty on LED strip &amp; driver.</p>
+
+        <div class="mt-6 flex justify-end gap-3 no-print">
+          <button type="button" onclick="closeInvoiceModal()" class="px-4 py-2 rounded-full border border-sand text-xs font-display uppercase">Close</button>
+          <button type="button" onclick="window.print()" class="px-5 py-2 rounded-full bg-charcoal text-cream text-xs font-display font-semibold uppercase">Print / Save PDF</button>
+        </div>
+      `;
+
+      const m = document.getElementById("invoice-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeInvoiceModal() {
+      const m = document.getElementById("invoice-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    // Manual Order Modal
+    function openManualOrderModal() {
+      const sel = document.getElementById("mo-item");
+      sel.innerHTML = "";
+      state.products.forEach(p => {
+        const variants = Array.isArray(p.variants) && p.variants.length ? p.variants : [{ name: "Standard", price: p.price }];
+        variants.forEach(v => {
+          const opt = document.createElement("option");
+          opt.value = JSON.stringify({ product_id: p.id, name: p.name, variant: v.name, price: Number(v.price) });
+          opt.textContent = `${p.name} — ${v.name} (${formatINR(v.price)})`;
+          sel.appendChild(opt);
+        });
+      });
+      const m = document.getElementById("manual-order-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeManualOrderModal() {
+      const m = document.getElementById("manual-order-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    document.getElementById("manual-order-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const item = JSON.parse(document.getElementById("mo-item").value);
+      const qty = Number(document.getElementById("mo-qty").value) || 1;
+      const total = item.price * qty;
+      const subtotal = Math.round(total / 1.18);
+      const orderId = "JL-" + Date.now().toString().slice(-6) + "-" + Math.floor(10 + Math.random() * 90);
+
+      const payload = {
+        id: orderId,
+        customer_name: document.getElementById("mo-name").value.trim(),
+        customer_phone: document.getElementById("mo-phone").value.trim(),
+        customer_email: "",
+        shipping_address: document.getElementById("mo-address").value.trim(),
+        city_state_pin: document.getElementById("mo-citypin").value.trim(),
+        items: [{ ...item, qty }],
+        subtotal,
+        gst_amount: total - subtotal,
+        total_amount: total,
+        payment_method: "Manual / DM",
+        payment_status: document.getElementById("mo-payment-status").value,
+        fulfillment_status: "Order Received",
+        tracking_id: "",
+        notes: document.getElementById("mo-notes").value.trim()
+      };
+
+      const { error } = await supabaseClient.from("orders").insert([payload]);
+      if (error) {
+        showToast("Failed to create order: " + error.message, true);
+      } else {
+        e.target.reset();
+        closeManualOrderModal();
+        showToast(`Manual order ${orderId} created`);
+        await loadAdminOrders();
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 10. ADMIN TAB 3: PRODUCTS CRUD
+    // -----------------------------------------------------------------------
+    function renderAdminProducts() {
+      const grid = document.getElementById("admin-products-grid");
+      grid.innerHTML = state.products.map(p => `
+        <div class="bg-white rounded-2xl border border-sand p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-display font-bold text-lg">${p.name}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-display uppercase ${p.is_active !== false ? "bg-emerald-100 text-emerald-800" : "bg-gray-200 text-gray-600"}">
+                    ${p.is_active !== false ? "Active" : "Hidden"}
+                  </span>
+                </div>
+                <p class="text-xs text-charcoal/60">${p.tagline || ""}</p>
+              </div>
+              <div class="text-right">
+                <p class="font-display font-bold text-lg">${formatINR(p.price)}</p>
+                ${p.original_price ? `<p class="text-xs line-through text-charcoal/40">${formatINR(p.original_price)}</p>` : ""}
+              </div>
+            </div>
+            <p class="text-xs text-charcoal/70 leading-relaxed">${p.description || ""}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${(p.variants || []).map(v => `<span class="px-2.5 py-1 rounded-lg bg-cream text-xs border border-sand">${v.name} — <strong>${formatINR(v.price)}</strong></span>`).join("")}
+            </div>
+            <p class="text-xs text-charcoal/60 pt-1">Batch: <strong>${p.batch_sold || 0} / ${p.batch_limit || 0}</strong> sold</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-sand">
+            <button type="button" onclick="confirmDeleteProduct('${p.id}', '${p.name.replace(/'/g, "")}')" class="text-xs text-red-600 hover:underline">Delete</button>
+            <button type="button" onclick="openProductModal('${p.id}')" class="px-4 py-2 rounded-full bg-charcoal text-cream hover:bg-amberGlow transition-colors text-xs font-display font-semibold uppercase tracking-wider">Edit Fixture</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openProductModal(productId) {
+      const p = productId ? state.products.find(x => x.id === productId) : null;
+      document.getElementById("pm-heading").textContent = p ? `Edit ${p.name}` : "Add New Fixture";
+      const idInput = document.getElementById("pm-id");
+      idInput.value = p ? p.id : "";
+      idInput.readOnly = !!p;
+      idInput.classList.toggle("opacity-60", !!p);
+
+      document.getElementById("pm-name").value = p ? p.name : "";
+      document.getElementById("pm-tagline").value = p ? (p.tagline || "") : "";
+      document.getElementById("pm-price").value = p ? p.price : 2999;
+      document.getElementById("pm-original-price").value = p ? (p.original_price || "") : "";
+      document.getElementById("pm-batch-limit").value = p ? (p.batch_limit ?? 15) : 15;
+      document.getElementById("pm-batch-sold").value = p ? (p.batch_sold ?? 0) : 0;
+      document.getElementById("pm-image-url").value = p ? (p.image_url || "") : "";
+      document.getElementById("pm-description").value = p ? (p.description || "") : "";
+      document.getElementById("pm-active").checked = p ? p.is_active !== false : true;
+
+      const list = document.getElementById("pm-variants-list");
+      list.innerHTML = "";
+      const variants = (p && Array.isArray(p.variants) && p.variants.length) ? p.variants : [{ name: "Standard Edition", price: p ? p.price : 2999 }];
+      variants.forEach(v => addVariantRow(v.name, v.price));
+
+      const m = document.getElementById("product-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeProductModal() {
+      const m = document.getElementById("product-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function addVariantRow(name = "", price = "") {
+      const row = document.createElement("div");
+      row.className = "flex gap-2 items-center pm-var-row";
+      row.innerHTML = `
+        <input type="text" placeholder="Variant name" value="${name}" required class="var-name flex-1 px-3 py-1.5 rounded-lg border border-sand bg-white text-xs" />
+        <input type="number" placeholder="Price ₹" value="${price}" required class="var-price w-28 px-3 py-1.5 rounded-lg border border-sand bg-white text-xs" />
+        <button type="button" onclick="this.parentElement.remove()" class="text-red-500 px-1.5 text-base">&times;</button>
+      `;
+      document.getElementById("pm-variants-list").appendChild(row);
+    }
+
+    document.getElementById("product-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const variants = [...document.querySelectorAll(".pm-var-row")].map(r => ({
+        name: r.querySelector(".var-name").value.trim(),
+        price: Number(r.querySelector(".var-price").value)
+      })).filter(v => v.name);
+
+      const payload = {
+        id: document.getElementById("pm-id").value.trim().toLowerCase().replace(/\s+/g, "-"),
+        name: document.getElementById("pm-name").value.trim(),
+        tagline: document.getElementById("pm-tagline").value.trim(),
+        price: Number(document.getElementById("pm-price").value),
+        original_price: Number(document.getElementById("pm-original-price").value) || null,
+        batch_limit: Number(document.getElementById("pm-batch-limit").value) || 0,
+        batch_sold: Number(document.getElementById("pm-batch-sold").value) || 0,
+        image_url: document.getElementById("pm-image-url").value.trim(),
+        description: document.getElementById("pm-description").value.trim(),
+        is_active: document.getElementById("pm-active").checked,
+        variants
+      };
+
+      const { error } = await supabaseClient.from("products").upsert([payload], { onConflict: "id" });
+      if (error) {
+        showToast("Save failed: " + error.message, true);
+      } else {
+        closeProductModal();
+        showToast("Fixture saved to Supabase");
+        await refreshAllData(false);
+      }
+    });
+
+    // Custom Confirm Modal for Product Delete
+    let confirmCallback = null;
+    function confirmDeleteProduct(id, name) {
+      document.getElementById("confirm-message").textContent = `Delete "${name}" permanently from Supabase?`;
+      confirmCallback = async () => {
+        const { error } = await supabaseClient.from("products").delete().eq("id", id);
+        if (error) showToast("Delete failed: " + error.message, true);
+        else {
+          showToast("Fixture deleted");
+          await refreshAllData(false);
+        }
+      };
+      const m = document.getElementById("confirm-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeConfirmModal() {
+      const m = document.getElementById("confirm-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      confirmCallback = null;
+    }
+
+    document.getElementById("confirm-proceed-btn").addEventListener("click", async () => {
+      if (confirmCallback) await confirmCallback();
+      closeConfirmModal();
+    });
+
+    // -----------------------------------------------------------------------
+    // 11. ADMIN TAB 4: STOREFRONT SETTINGS
+    // -----------------------------------------------------------------------
+    function populateSettingsForm() {
+      const s = state.settings;
+      document.getElementById("set-announcement").value = s.announcement_bar || "";
+      document.getElementById("set-headline").value = s.hero_headline || "";
+      document.getElementById("set-subtext").value = s.hero_subtext || "";
+      document.getElementById("set-whatsapp").value = s.whatsapp_number || "";
+      document.getElementById("set-upi").value = s.upi_id || "";
+      document.getElementById("set-gstin").value = s.gstin || "";
+      document.getElementById("set-silicone").value = s.silicone_meters ?? 10;
+      document.getElementById("set-led").value = s.led_meters ?? 10;
+    }
+
+    document.getElementById("admin-settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("save-settings-btn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const payload = {
+        id: 1,
+        announcement_bar: document.getElementById("set-announcement").value.trim(),
+        hero_headline: document.getElementById("set-headline").value.trim(),
+        hero_subtext: document.getElementById("set-subtext").value.trim(),
+        whatsapp_number: document.getElementById("set-whatsapp").value.trim(),
+        upi_id: document.getElementById("set-upi").value.trim(),
+        gstin: document.getElementById("set-gstin").value.trim(),
+        silicone_meters: Number(document.getElementById("set-silicone").value) || 0,
+        led_meters: Number(document.getElementById("set-led").value) || 0,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await supabaseClient.from("store_settings").upsert([payload], { onConflict: "id" });
+      btn.disabled = false;
+      btn.textContent = "Save Settings to Cloud";
+
+      if (error) {
+        showToast("Settings save failed: " + error.message, true);
+      } else {
+        state.settings = payload;
+        renderStorefront();
+        renderAdminDashboard();
+        showToast("Settings saved & live on storefront");
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 12. BOOTSTRAP APP
+    // -----------------------------------------------------------------------
+    (async function init() {
+      await loadPublicData();
+      handleRoute();
+    })();
+  </script>
+</body>
+</html>
